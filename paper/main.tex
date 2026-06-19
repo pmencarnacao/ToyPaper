@@ -1,0 +1,189 @@
+% Toy paper for the AI for Research seminar.
+%
+% Illustrative only. This skeleton is meant to be filled in by an AI agent
+% working from the Stack Overflow Annual Developer Survey data.
+% See ../README.md for the workflow.
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{authblk}
+
+\title{AI-tool adoption and self-reported job satisfaction among professional
+software developers: a descriptive analysis of the Stack Overflow Annual
+Developer Survey}
+
+\author[1]{Author One}
+\author[1]{Author Two}
+\affil[1]{Universidade Cat\'olica Portuguesa}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We use the Stack Overflow Annual Developer Survey to describe the
+relationship between professional developers' reported adoption of AI coding
+tools and their reported job satisfaction, controlling for years of
+professional experience and primary developer role. We document a small
+positive cross-sectional association. The analysis is descriptive: the
+survey is observational, selection into the survey is not random, and
+both AI-tool adoption and satisfaction are self-reported. We discuss the
+limits this design imposes on causal interpretation. This paper is a
+teaching artefact produced for a seminar on AI for research; it is not
+intended for publication.
+\end{abstract}
+
+\section{Introduction}
+AI coding tools have moved quickly from novelty to routine infrastructure in
+many software teams. For developers, these tools may change day-to-day work by
+altering how code is searched, drafted, reviewed, and debugged. A natural
+descriptive question is whether developers who report using AI tools also
+report different levels of job satisfaction.
+
+This paper does not estimate a causal effect. The Stack Overflow Annual
+Developer Survey is observational and self-reported, so adoption of AI tools is
+not randomly assigned and satisfaction is not independently measured. The
+analysis therefore documents a cross-sectional association between reported
+AI-tool use and reported job satisfaction among professional developers, while
+controlling for reported years of professional experience and primary developer
+role.
+
+The contribution is mainly pedagogical. We use a real public dataset to show a
+transparent workflow from data inspection, to a small regression, to figures and
+paper prose. The intended lesson is not that the estimate settles a substantive
+question about AI tools, but that even a toy empirical paper should state its
+sample, variables, assumptions, and limitations plainly.
+
+\section{Data}
+The data come from the 2025 Stack Overflow Annual Developer Survey
+\citep{stackoverflow2025survey}. The public CSV used here contains 49,191
+responses and 172 columns. The survey records respondents' demographics,
+employment status, developer role, technology use, AI-tool use, and
+self-reported job satisfaction. Stack Overflow distributes the survey data under
+the ODbL 1.0 and DbCL 1.0 licenses, as noted in the survey documentation.
+
+The analysis sample is restricted to respondents whose main-branch response says
+that they are developers by profession. This leaves 37,467 professional
+developer responses before variable filtering. We then drop observations with
+missing values for reported AI-tool use, job satisfaction, years of professional
+experience, or primary developer role. The resulting analysis frame contains
+24,354 respondents.
+
+The outcome is \texttt{JobSat}, a self-reported job-satisfaction score. The main
+explanatory variable is based on \texttt{AISelect}; we code an indicator equal
+to one when the respondent reports using AI tools daily, weekly, or monthly or
+infrequently, and zero when the respondent reports not using AI tools. We use
+\texttt{WorkExp} for years of professional experience because this CSV contains
+\texttt{WorkExp} and \texttt{YearsCode}, but not \texttt{YearsCodePro}. Primary
+developer role is measured by \texttt{DevType}.
+
+\section{Method}
+We estimate an ordinary least squares regression of self-reported job
+satisfaction on an indicator for reported AI-tool use, reported years of
+professional experience, and fixed effects for primary developer role. In
+notation, the estimating equation is
+\[
+  JobSat_i = \alpha + \beta AIUse_i + \gamma WorkExp_i
+    + \delta_{DevType_i} + \varepsilon_i .
+\]
+The coefficient of interest is \(\beta\), the adjusted difference in reported
+job satisfaction between respondents who report using AI tools and respondents
+who report not using them.
+
+This specification is descriptive. The controls adjust for two observed
+features that are plausibly related to satisfaction and tool adoption:
+experience and role. They do not solve selection into AI-tool use, omitted
+variables, self-reporting, or the fact that all variables are observed at one
+point in time. The coefficient should therefore be read as a conditional
+cross-sectional association, not as an estimate of the effect of AI-tool use.
+
+\section{Results}
+Figure~\ref{fig:sat-by-ai} shows mean job satisfaction by reported AI-tool use.
+Respondents who report using AI tools daily have the highest mean satisfaction
+in the analysis frame, 7.2975 on the \texttt{JobSat} scale. Weekly users have a
+mean of 7.1493, monthly or infrequent users have a mean of 7.1099, respondents
+who do not use AI tools and do not plan to have a mean of 7.1345, and
+respondents who do not use AI tools but plan to soon have a mean of 7.1233.
+These differences are small relative to the scale, but the ordering is
+consistent with a modest positive association for current AI-tool users.
+
+Figure~\ref{fig:years} describes the distribution of reported years of
+professional experience in the analysis sample. The mean reported value is
+13.6032 years and the median is 11 years. This motivates including experience
+as a control: AI-tool use and satisfaction may both vary across career stages,
+and a raw comparison by AI-use category would mix tool adoption with experience
+composition.
+
+The regression estimate is similar in sign to the descriptive comparison. In
+the OLS specification with \texttt{WorkExp} and \texttt{DevType} fixed effects,
+the coefficient on AI-tool use is 0.150722, with a standard error of 0.032552
+and a p-value of \(3.65304 \times 10^{-6}\). The regression uses 24,354
+observations. Thus, controlling for reported professional experience and
+primary developer role does not change the positive sign or conventional
+statistical significance of the association. The estimate remains a descriptive
+association, not a causal claim.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig1_satisfaction_by_ai_use.pdf}
+  \caption{Self-reported job satisfaction by reported AI-tool use, analysis
+  sample.}
+  \label{fig:sat-by-ai}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig2_years_experience.pdf}
+  \caption{Distribution of years of professional coding experience in the
+  analysis sample.}
+  \label{fig:years}
+\end{figure}
+
+\section{Limitations}
+The central limitation is that this design cannot support causal
+interpretation. Selection into the Stack Overflow survey is not random:
+developers decide whether to encounter, open, and complete the survey. The
+analysis sample may therefore differ from the population of professional
+developers in ways that are related to both AI-tool use and job satisfaction.
+
+Both sides of the relationship are self-reported. AI-tool adoption comes from a
+survey response rather than observed tool logs, and job satisfaction comes from
+the respondent's own rating rather than an external measure of well-being or
+working conditions. Measurement error or differences in how respondents
+interpret the response categories could affect the estimated association.
+
+There is also no instrument or other source of exogenous variation in AI-tool
+adoption. Developers who use AI tools may differ from non-users in team culture,
+employer policies, technical environment, ability, curiosity, workload, or
+general openness to new tools. Those omitted variables are plausibly correlated
+with both adoption and satisfaction. Finally, the data are cross-sectional, so
+we do not observe whether satisfaction changed before or after adoption. For
+all of these reasons, the estimate should be read as a documented association
+in this survey sample, not evidence that AI tools increase job satisfaction.
+
+\section{Conclusion}
+In this analysis of professional developers in the Stack Overflow Annual
+Developer Survey, reported AI-tool use is positively associated with
+self-reported job satisfaction. The adjusted OLS coefficient is 0.150722 with a
+standard error of 0.032552 in a sample of 24,354 respondents, controlling for
+reported years of professional experience and primary developer role. This is a
+small positive cross-sectional association, not evidence that AI-tool use
+causes higher satisfaction.
+
+As a teaching artefact, the paper illustrates the full empirical writing loop:
+inspect a public dataset, define an analysis frame, produce figures, estimate a
+simple model, and write down the limitations before the result is overstated.
+The most important lesson is methodological restraint. A clean workflow and a
+statistically significant coefficient do not remove the need to be explicit
+about selection, self-reporting, omitted variables, and cross-sectional design.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,16 @@
+metric,value
+raw_rows,49191
+raw_columns,172
+professional_developer_rows,37467
+analysis_rows_after_dropping_missing,24354
+ai_user_share_analysis,0.8081
+overall_mean_job_sat,7.2159
+overall_median_job_sat,8.0000
+mean_workexp,13.6032
+median_workexp,11.0000
+reg_ai_coef,0.150722
+reg_ai_se,0.032552
+reg_ai_p_value_normal_approx,3.65304e-06
+reg_r2,0.020740
+reg_baseline_devtype,"Developer, full-stack"
+reg_devtype_categories,32

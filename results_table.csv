@@ -1,0 +1,2 @@
+term,estimate,std_error,p_value,n,controls
+AI use,0.150722,0.032552,3.65304e-06,24354,WorkExp + DevType fixed effects

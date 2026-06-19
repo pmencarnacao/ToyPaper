@@ -1,0 +1,9 @@
+*.pdf binary
+*.png binary
+*.docx binary
+*.csv text
+*.md text
+*.tex text
+*.bib text
+*.py text
+*.sh text
